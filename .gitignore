@@ -1,0 +1,12 @@
+# Konfigurasi lokal berisi password database & admin
+php/config.php
+.env
+
+# File sistem & editor
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.swp
+.vscode/
+.idea/

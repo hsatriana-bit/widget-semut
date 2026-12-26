@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widget Semut Interaktif — Live Demo &amp; Playground</title>
+<link rel="stylesheet" href="dist/ant-widget.css?v=1.0.0">
+<style>
+:root{
+  --bg:#f4f7fc;--surface:#ffffff;--soft:#f8fafd;--line:#e2e8f2;
+  --ink:#14213d;--muted:#64748b;--brand:#2563eb;--brand-soft:#eff6ff;
+  --ok:#0e9f6e;--ok-soft:#ecfdf5;--warn:#d97706;--warn-soft:#fffbeb;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(900px 420px at 85% -10%, #dbeafe 0%, transparent 60%), var(--bg);
+  color:var(--ink);font:15px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  padding-bottom:130px;
+}
+.wrap{max-width:960px;margin:0 auto;padding:34px 18px 40px}
+.hero{
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;
+  padding:28px 26px;box-shadow:0 12px 34px rgba(20,33,61,.06);margin-bottom:18px;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--brand-soft);color:var(--brand)}
+.hero h1{margin:0 0 8px;font-size:28px;line-height:1.2;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);max-width:680px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;
+  font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;
+  transition:transform .08s ease,background .15s ease,border-color .15s ease;
+}
+.btn:hover{background:var(--soft);border-color:#bfd0e6}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:#1d4ed8;border-color:#1d4ed8}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:20px 22px;box-shadow:0 6px 20px rgba(20,33,61,.04);
+}
+.card h2{margin:0 0 6px;font-size:16.5px}
+.card p.sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+
+.status-box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;display:grid;gap:8px}
+.patience-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#patienceDots{display:inline-flex;gap:5px}
+#patienceDots i{width:11px;height:11px;border-radius:50%;background:#dbe4f0;display:inline-block;transition:background .2s}
+#patienceDots i.filled{background:#ef4444}
+#patienceLabel{font-weight:800;font-size:12.5px;color:var(--ink)}
+.muted-sm{font-size:12.5px;color:var(--muted)}
+
+.msg-form{display:flex;gap:8px;margin-bottom:10px}
+.inp{
+  flex:1;min-width:0;padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:12px;
+  font:inherit;font-size:13.5px;color:var(--ink);background:#fff;
+}
+.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.msg-list{display:grid;gap:6px;max-height:170px;overflow-y:auto}
+.msg-item{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:13px;
+}
+.msg-item button{border:0;background:transparent;color:#dc2626;cursor:pointer;font-weight:800;padding:2px 6px;border-radius:6px}
+.msg-item button:hover{background:#fee2e2}
+
+pre{
+  margin:0;padding:14px 16px;border-radius:14px;background:#0f172a;color:#e2e8f0;
+  font-size:12.5px;line-height:1.55;overflow-x:auto;
+}
+.copy-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+
+.feat-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.feat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:13px}
+.feat b{display:block;margin-bottom:2px}
+.feat span{color:var(--muted);font-size:12.5px}
+
+@media(max-width:760px){
+  .grid,.feat-list{grid-template-columns:1fr}
+  .hero h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <div class="hero-top">
+      <span class="badge">🐜 Pure CSS + Vanilla JS &middot; Open Source (MIT)</span>
+      <span class="muted-sm">Lihat ke bagian bawah layar untuk bermain dengan semutnya!</span>
+    </div>
+    <h1>Widget Semut Interaktif</h1>
+    <p>Maskot semut mungil di bagian bawah halaman web. Bisa diklik sampai marah, ditahan sampai kakinya menendang, diangkat &amp; dilempar dengan fisika gravitasi, diberi makanan yang bisa digeser, hingga dikunjungi semut betina pink!</p>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" onclick="window.AntWidget && AntWidget.trigger('eat')">🍬 Kasih Makan</button>
+      <button type="button" class="btn" onclick="window.AntWidget && AntWidget.trigger('sleep')">😴 Tidur Mendadak</button>
+      <button type="button" class="btn" onclick="window.AntWidget && AntWidget.trigger('shy')">🫣 Malu-malu Ngintip</button>
+      <button type="button" class="btn" onclick="window.AntWidget && AntWidget.trigger('girl')">🌸 Panggil Semut Betina</button>
+      <button type="button" class="btn" onclick="window.AntWidget && AntWidget.say('Halo dari tombol demo! 👋🐜', 3500)">💬 Tes Balon Kata</button>
+    </div>
+
+    <div class="feat-list">
+      <div class="feat"><b>👆 Klik &amp; Sabar (1–6x)</b><span>Colek terus kurang dari 3 detik — di klik ke-6 dia marah, kabur, lalu mengintip balik.</span></div>
+      <div class="feat"><b>✋ Tahan &amp; Lempar</b><span>Tahan semutnya sampai menendang, atau seret &amp; lempar ke udara dengan efek pantulan.</span></div>
+      <div class="feat"><b>📢 Panel Pengaturan PHP</b><span>Tersedia versi PHP + MySQL siap pakai untuk menjadwalkan pesan admin &amp; edit dialog.</span></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Monitor Interaksi Langsung</h2>
+      <p class="sub">Status ini terhubung otomatis dengan animasi semut di bawah.</p>
+      <div class="status-box">
+        <div class="patience-row">
+          <span style="font-weight:700">Kesabaran:</span>
+          <div id="patienceDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span id="patienceLabel">0 / 6</span>
+        </div>
+        <div class="muted-sm" id="patienceNote">Coba klik semut di bagian bawah layar.</div>
+        <div class="muted-sm" id="holdNote"><b>Status interaksi:</b> Coba tahan, seret, atau hadang kepalanya dengan kursor mouse.</div>
+        <div class="muted-sm" id="v4Status"><strong>Adegan:</strong> Semut sedang patroli santai.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Coba Atur Pesan Pengumuman (Mode Lokal)</h2>
+      <p class="sub">Tersimpan di browser Anda (<code>localStorage</code>) untuk uji coba cepat tanpa database.</p>
+      <form class="msg-form" id="demoMsgForm">
+        <input class="inp" id="demoMsgInput" type="text" maxlength="220" placeholder="Tulis pesan untuk diucapkan semut..." required>
+        <button type="submit" class="btn btn-primary" style="border-radius:12px">Tambah</button>
+      </form>
+      <div class="msg-list" id="demoMsgList"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="copy-row">
+      <div>
+        <h2 style="margin:0">Cara Pasang Cepat (HTML Statis — Tanpa Database)</h2>
+        <p class="sub" style="margin:2px 0 0">Cukup sisipkan 3 baris berikut sebelum tag <code>&lt;/body&gt;</code> halaman web Anda.</p>
+      </div>
+      <button type="button" class="btn" id="btnCopySnippet">📋 Salin Kode</button>
+    </div>
+    <pre id="embedCode">&lt;link rel="stylesheet" href="dist/ant-widget.css"&gt;
+&lt;script defer src="https://cdn.jsdelivr.net/npm/interactjs@1.10/dist/interact.min.js"&gt;&lt;/script&gt;
+&lt;script defer src="dist/ant-widget.js"&gt;&lt;/script&gt;</pre>
+  </section>
+
+</div>
+
+<script>
+// Muat pesan demo dari localStorage sebelum ant-widget.js berjalan
+(function () {
+  var STORAGE_KEY = 'ant_widget_demo_announcements_v1';
+  var defaultMsgs = [
+    'Halo! Coba klik, tahan, atau seret aku ya! 🐜',
+    'Kamu bisa ganti teks ini di kotak Demo sebelah kanan ✨'
+  ];
+
+  function loadMsgs() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch (e) {}
+    return defaultMsgs.slice();
+  }
+
+  function saveMsgs(arr) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  var msgs = loadMsgs();
+  window.ANT_WIDGET_CONFIG = {
+    alwaysVisibleMobile: true, // Khusus halaman demo agar langsung terlihat di HP
+    greetIntervalSec: 5,
+    announceIntervalMs: 14000,
+    announcements: msgs
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function renderMsgs() {
+    var box = document.getElementById('demoMsgList');
+    if (!box) return;
+    if (!msgs.length) {
+      box.innerHTML = '<div class="muted-sm">Belum ada pesan pengumuman. Semut akan memakai sapaan bawaan.</div>';
+      return;
+    }
+    box.innerHTML = msgs.map(function (t, i) {
+      return '<div class="msg-item"><span>' + esc(t) + '</span>'
+        + '<button type="button" data-del="' + i + '" title="Hapus">&times;</button></div>';
+    }).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    renderMsgs();
+    var form = document.getElementById('demoMsgForm');
+    var inp = document.getElementById('demoMsgInput');
+    var list = document.getElementById('demoMsgList');
+    if (form && inp) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = inp.value.trim();
+        if (!v) return;
+        msgs.unshift(v);
+        saveMsgs(msgs);
+        inp.value = '';
+        renderMsgs();
+        if (window.AntWidget) {
+          window.AntWidget.setSpeech({ announcements: msgs });
+          window.AntWidget.say(v, 3500);
+        }
+      });
+    }
+    if (list) {
+      list.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-del]');
+        if (!btn) return;
+        msgs.splice(Number(btn.getAttribute('data-del')), 1);
+        saveMsgs(msgs);
+        renderMsgs();
+        if (window.AntWidget) {
+          window.AntWidget.setSpeech({ announcements: msgs });
+        }
+      });
+    }
+    var btnCopy = document.getElementById('btnCopySnippet');
+    var pre = document.getElementById('embedCode');
+    if (btnCopy && pre) {
+      btnCopy.addEventListener('click', function () {
+        var txt = pre.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            btnCopy.textContent = '✅ Tersalin!';
+            setTimeout(function () { btnCopy.textContent = '📋 Salin Kode'; }, 1600);
+          });
+        }
+      });
+    }
+  });
+})();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/interactjs@1.10/dist/interact.min.js"></script>
+<script defer src="dist/ant-widget.js?v=1.0.0"></script>
+</body>
+</html>

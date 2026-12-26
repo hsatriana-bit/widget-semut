@@ -1,0 +1,590 @@
+/*!
+ * Widget Semut Interaktif (Interactive Ant Mascot Widget)
+ * Pure CSS Ant Anatomy + V4/V5 Animations (Click, Hold, Drag/Throw, Sleep, Eat, Shy, Female Ant)
+ * License: MIT
+ */
+@keyframes  blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+#ant-widget .stage{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    z-index: 100;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      linear-gradient(to top,
+        rgba(0,0,0,0.55) 0%,
+        rgba(0,0,0,0.25) 40%,
+        transparent 100%);
+  }
+#ant-widget .stage::before{
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(120,200,255,0.4) 15%,
+      rgba(120,200,255,0.6) 50%,
+      rgba(120,200,255,0.4) 85%,
+      transparent);
+    box-shadow: 0 0 20px rgba(120,200,255,0.4);
+    filter: blur(0.5px);
+  }
+#ant-widget .stage::after{
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: linear-gradient(to top,
+      rgba(120,200,255,0.08),
+      transparent);
+    pointer-events: none;
+  }
+#ant-widget .ant{
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 56px;
+    height: 36px;
+    will-change: transform;
+    z-index: 10;
+    filter: drop-shadow(0 3px 3px rgba(0,0,0,0.5));
+    pointer-events: auto;
+    cursor: pointer;
+  }
+#ant-widget .ant-flip{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+#ant-widget .ant-inner{
+    position: absolute;
+    inset: 0;
+    transform-origin: bottom center;
+  }
+#ant-widget .ant-flip.walking .ant-inner{
+    animation: antBob 0.42s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+@keyframes  antBob {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-1.8px); }
+  }
+#ant-widget .ant-inner.react-surprise{
+    animation: reactSurprise 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  }
+@keyframes  reactSurprise {
+    0%   { transform: translateY(0) scale(1); }
+    20%  { transform: translateY(-14px) scale(1.15, 0.9); }
+    45%  { transform: translateY(-8px) scale(0.9, 1.15); }
+    65%  { transform: translateY(-3px) scale(1.05, 0.95); }
+    100% { transform: translateY(0) scale(1); }
+  }
+#ant-widget .ant-inner.react-spin{
+    animation: reactSpin 0.7s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+@keyframes  reactSpin {
+    0%   { transform: rotate(0) scale(1); }
+    50%  { transform: rotate(360deg) scale(1.15); }
+    100% { transform: rotate(720deg) scale(1); }
+  }
+#ant-widget .ant-inner.react-hop{
+    animation: reactHop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  }
+@keyframes  reactHop {
+    0%,100% { transform: translateY(0) rotate(0); }
+    10%     { transform: translateY(-16px) rotate(-8deg); }
+    25%     { transform: translateY(0) rotate(0); }
+    40%     { transform: translateY(-12px) rotate(8deg); }
+    55%     { transform: translateY(0) rotate(0); }
+    70%     { transform: translateY(-8px) rotate(-5deg); }
+    85%     { transform: translateY(0) rotate(0); }
+  }
+#ant-widget .ant-inner.react-wiggle{
+    animation: reactWiggle 0.8s cubic-bezier(0.45, 0, 0.55, 1) !important;
+  }
+@keyframes  reactWiggle {
+    0%,100% { transform: rotate(0) scale(1); }
+    15%     { transform: rotate(-14deg) scale(1.05); }
+    30%     { transform: rotate(14deg) scale(1.05); }
+    45%     { transform: rotate(-10deg) scale(1.03); }
+    60%     { transform: rotate(10deg) scale(1.03); }
+    75%     { transform: rotate(-4deg) scale(1.01); }
+  }
+#ant-widget .ant-inner.react-shy{
+    animation: reactShy 1s cubic-bezier(0.45, 0, 0.55, 1) !important;
+  }
+@keyframes  reactShy {
+    0%,100% { transform: scale(1) translateY(0); }
+    25%     { transform: scale(0.85, 0.9) translateY(3px) rotate(-6deg); }
+    55%     { transform: scale(0.85, 0.9) translateY(3px) rotate(6deg); }
+    80%     { transform: scale(0.95) translateY(1px); }
+  }
+#ant-widget .ant-inner.react-excite{
+    animation: reactExcite 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  }
+@keyframes  reactExcite {
+    0%,100% { transform: scale(1) rotate(0); }
+    20%     { transform: scale(1.3) rotate(-8deg); }
+    40%     { transform: scale(0.95) rotate(8deg); }
+    60%     { transform: scale(1.2) rotate(-4deg); }
+    80%     { transform: scale(1.02) rotate(2deg); }
+  }
+#ant-widget .ant-head{
+    position: absolute;
+    bottom: 10px;
+    right: 0;
+    width: 13px;
+    height: 11px;
+    background: radial-gradient(circle at 65% 30%, #4a2a1a, #1a0d05);
+    border-radius: 55% 50% 50% 50%;
+    box-shadow: inset -2px -2px 3px rgba(0,0,0,0.6);
+    z-index: 4;
+  }
+#ant-widget .ant-eye{
+    position: absolute;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #fff;
+    z-index: 5;
+    transition: transform 0.2s ease-out;
+  }
+#ant-widget .ant-eye::after{
+    content: "";
+    position: absolute;
+    top: 1px; right: 1px;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: #0b1120;
+    animation: antPupil 3s ease-in-out infinite;
+  }
+@keyframes  antPupil {
+    0%,100% { transform: translate(0,0); }
+    35%     { transform: translate(-0.6px, 0); }
+    70%     { transform: translate(0.4px, 0.3px); }
+  }
+#ant-widget .ant-eye.e1{ right: 2px; bottom: 15px; }
+#ant-widget .ant-eye.e2{ right: 8px; bottom: 15px; }
+#ant-widget .ant-inner.react-surprise .ant-eye,#ant-widget .ant-inner.react-excite .ant-eye{
+    transform: scale(1.5);
+  }
+#ant-widget .ant-antenna{
+    position: absolute;
+    width: 1.5px;
+    height: 10px;
+    background: #2a1508;
+    border-radius: 2px;
+    transform-origin: bottom center;
+    z-index: 5;
+  }
+#ant-widget .ant-antenna::after{
+    content: "";
+    position: absolute;
+    top: -8px;
+    width: 9px; height: 1.5px;
+    background: #2a1508;
+    border-radius: 2px;
+  }
+#ant-widget .ant-antenna.a1{
+    right: 4px; bottom: 20px;
+    animation: antAntWiggleA 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+#ant-widget .ant-antenna.a1::after{ right: -8px; transform-origin: left center; transform: rotate(-40deg); }
+#ant-widget .ant-antenna.a2{
+    right: 9px; bottom: 20px;
+    animation: antAntWiggleB 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite 0.3s;
+  }
+#ant-widget .ant-antenna.a2::after{ right: -8px; transform-origin: left center; transform: rotate(-40deg); }
+@keyframes  antAntWiggleA {
+    0%,100% { transform: rotate(38deg); }
+    50%     { transform: rotate(30deg); }
+  }
+@keyframes  antAntWiggleB {
+    0%,100% { transform: rotate(27deg); }
+    50%     { transform: rotate(36deg); }
+  }
+#ant-widget .ant-inner.react-surprise .ant-antenna.a1,#ant-widget .ant-inner.react-excite .ant-antenna.a1{
+    animation: antWiggleFast 0.15s ease-in-out infinite !important;
+  }
+@keyframes  antWiggleFast {
+    0%,100% { transform: rotate(45deg); }
+    50%     { transform: rotate(20deg); }
+  }
+#ant-widget .ant-neck{
+    position: absolute;
+    bottom: 14px; right: 11px;
+    width: 5px; height: 2.5px;
+    background: #1a0d05;
+    border-radius: 2px;
+    z-index: 3;
+  }
+#ant-widget .ant-waist{
+    position: absolute;
+    bottom: 14px; right: 26px;
+    width: 4px; height: 2.5px;
+    background: #1a0d05;
+    border-radius: 2px;
+    z-index: 3;
+  }
+#ant-widget .ant-thorax{
+    position: absolute;
+    bottom: 9px; right: 15px;
+    width: 12px; height: 10px;
+    background: radial-gradient(circle at 65% 30%, #4a2a1a, #1a0d05);
+    border-radius: 45%;
+    box-shadow: inset -2px -2px 3px rgba(0,0,0,0.6);
+    z-index: 3;
+  }
+#ant-widget .ant-abdomen{
+    position: absolute;
+    bottom: 7px; right: 29px;
+    width: 24px; height: 17px;
+    background: radial-gradient(circle at 60% 30%, #5a341f, #1a0d05);
+    border-radius: 45% 55% 50% 50%;
+    box-shadow:
+      inset -3px -3px 5px rgba(0,0,0,0.7),
+      inset 2px 2px 3px rgba(255,180,120,0.15);
+    z-index: 2;
+  }
+#ant-widget .ant-abdomen::before,#ant-widget .ant-abdomen::after{
+    content: "";
+    position: absolute;
+    top: 20%; bottom: 20%;
+    width: 1px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 2px;
+  }
+#ant-widget .ant-abdomen::before{ left: 30%; }
+#ant-widget .ant-abdomen::after{ left: 60%; }
+#ant-widget .ant-leg{
+    position: absolute;
+    width: 1.5px;
+    height: 12px;
+    background: #2a1508;
+    border-radius: 2px;
+    transform-origin: top center;
+    z-index: 1;
+  }
+#ant-widget .ant-leg::after{
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 50%;
+    transform: translateX(-50%);
+    width: 2.5px; height: 2.5px;
+    background: #2a1508;
+    border-radius: 50%;
+  }
+#ant-widget .ant-leg.l1{ right: 15px; bottom: 0px; }
+#ant-widget .ant-leg.l2{ right: 20px; bottom: 0px; }
+#ant-widget .ant-leg.l3{ right: 30px; bottom: 0px; }
+#ant-widget .ant-leg.r1{ right: 17px; bottom: -1px; }
+#ant-widget .ant-leg.r2{ right: 22px; bottom: -1px; }
+#ant-widget .ant-leg.r3{ right: 32px; bottom: -1px; }
+#ant-widget .ant-flip.walking .ant-leg.l1{ animation: antLegA 0.42s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+#ant-widget .ant-flip.walking .ant-leg.r1{ animation: antLegB 0.42s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+#ant-widget .ant-flip.walking .ant-leg.l2{ animation: antLegB 0.42s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+#ant-widget .ant-flip.walking .ant-leg.r2{ animation: antLegA 0.42s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+#ant-widget .ant-flip.walking .ant-leg.l3{ animation: antLegA 0.42s cubic-bezier(0.45, 0, 0.55, 1) infinite 0.21s; }
+#ant-widget .ant-flip.walking .ant-leg.r3{ animation: antLegB 0.42s cubic-bezier(0.45, 0, 0.55, 1) infinite 0.21s; }
+@keyframes  antLegA {
+    0%,100% { transform: rotate(-26deg); }
+    50%     { transform: rotate(26deg); }
+  }
+@keyframes  antLegB {
+    0%,100% { transform: rotate(26deg); }
+    50%     { transform: rotate(-26deg); }
+  }
+#ant-widget .trail{
+    position: absolute;
+    bottom: 18px;
+    font-size: 0.7rem;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    color: #a0714a;
+  }
+#ant-widget .bubble{
+    position: absolute;
+    bottom: 58px;
+    left: 50%;
+    transform: translateX(-50%) scale(0) translateY(6px);
+    background: #fff;
+    color: #0b1120;
+    padding: 0.35rem 0.7rem;
+    border-radius: 14px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow:
+      0 8px 20px rgba(0,0,0,0.4),
+      0 0 0 1px rgba(120,200,255,0.15);
+    opacity: 0;
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 0.35s ease-out;
+    z-index: 30;
+    pointer-events: none;
+  }
+#ant-widget .bubble::after{
+    content: ""; position: absolute;
+    bottom: -6px; left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid #fff;
+  }
+#ant-widget .bubble.show{
+    transform: translateX(-50%) scale(1) translateY(0);
+    opacity: 1;
+  }
+#ant-widget .click-hint{
+    position: fixed;
+    bottom: 130px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.72rem;
+    color: #7f9bbb;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+    letter-spacing: 0.5px;
+    z-index: 200;
+    text-align: center;
+  }
+#ant-widget .click-hint.show{ opacity: 1; }
+#ant-widget .ant-eye{ transform-origin: 50% 50%; }
+#ant-widget .ant-inner.ant-look-road .ant-eye::after{
+    animation: none;
+    transform: translate(1px, -0.3px);
+  }
+#ant-widget .ant-inner.ant-blink:not(.react-surprise):not(.react-excite) .ant-eye{
+    transform: scaleY(.13);
+  }
+#ant-widget .ant-inner.ant-head-tilt:not(.react-surprise):not(.react-excite) .ant-head{
+    transform: translate(-1px, -1px) rotate(-13deg);
+    transform-origin: 15% 80%;
+  }
+#ant-widget .ant-inner.ant-head-tilt:not(.react-surprise):not(.react-excite) .ant-eye{
+    transform: translate(-1px, -1.2px) rotate(-11deg);
+  }
+#ant-widget .ant-inner.ant-head-tilt:not(.react-surprise):not(.react-excite) .ant-antenna{
+    filter: brightness(1.15);
+  }
+@media (max-width:600px) {}
+@media (prefers-reduced-motion:reduce) {#ant-widget .ant-inner.ant-blink .ant-eye,#ant-widget .ant-inner.ant-head-tilt .ant-eye{ transition:none; }}
+#ant-widget .v2-dust{position:absolute;bottom:10px;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:12;
+    background:radial-gradient(circle at 40% 35%,rgba(215,204,192,.70),rgba(160,153,143,.28) 55%,rgba(160,153,143,0) 78%);
+    filter:blur(.8px);opacity:0;will-change:transform,opacity;animation:v2-dust-puff .72s ease-out forwards;}
+@keyframes  v2-dust-puff {0%{transform:translate(0,0) scale(.4);opacity:0}
+    18%{opacity:.65}75%{opacity:.3}100%{transform:translate(var(--drift-x),var(--rise-y)) scale(2.1);opacity:0}}
+#ant-widget .ant-inner.v2-nudge{animation:v2-nudge .37s ease-out !important;}
+@keyframes  v2-nudge {0%,100%{transform:translateY(0)}35%{transform:translateY(-4px) rotate(-3deg)}70%{transform:translateY(-1px) rotate(2deg)}}
+#ant-widget .ant-inner.v2-wary{animation:v2-wary .55s ease-in-out !important;}
+@keyframes  v2-wary {0%,100%{transform:translateX(0)}35%{transform:translateX(-3px) rotate(-2deg)}70%{transform:translateX(-2px)}}
+#ant-widget .ant-inner.v2-angry{animation:v2-angry .48s ease-in-out !important;}
+@keyframes  v2-angry {0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(2px) rotate(-3deg)}60%{transform:translateY(0) rotate(3deg)}}
+#ant-widget .ant-flip.v2-sprinting .ant-leg.l1,#ant-widget .ant-flip.v2-sprinting .ant-leg.r1,#ant-widget .ant-flip.v2-sprinting .ant-leg.l2,#ant-widget .ant-flip.v2-sprinting .ant-leg.r2,#ant-widget .ant-flip.v2-sprinting .ant-leg.l3,#ant-widget .ant-flip.v2-sprinting .ant-leg.r3{animation-duration:.13s!important;}
+#ant-widget .ant-flip.v2-sprinting .ant-inner{animation-duration:.18s!important;}
+#ant-widget .ant.v2-hiding{pointer-events:none;}
+#ant-widget .ant{ touch-action: pan-y; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+#ant-widget .ant:focus-visible{ outline:2px dashed #ffd892; outline-offset:3px; border-radius:8px; }
+#ant-widget .ant.v3-grabbed{ cursor:grabbing!important; }
+#ant-widget .ant-inner.v3-held{transform:translateY(2px) scaleY(.9);animation:none!important;}
+#ant-widget .ant-inner.v3-held.v3-struggle{animation:v3-struggle .36s ease-in-out infinite!important;}
+@keyframes  v3-struggle {
+    0%,100% {transform:translateY(2px) scaleY(.9) rotate(0);}
+    32% {transform:translate(1.5px,3px) scaleY(.87) rotate(-2deg);}
+    68% {transform:translate(-1px,2px) scaleY(.9) rotate(1.5deg);}
+  }
+#ant-widget .ant-inner.v3-held.v3-kicking{animation:v3-kicking .29s ease-in-out infinite!important;}
+@keyframes  v3-kicking {
+    0%,100% {transform:translateY(4px) scaleY(.82) translateX(0);}
+    50% {transform:translateY(3px) scaleY(.85) translateX(2px) rotate(2deg);}
+  }
+#ant-widget .ant-inner.v3-held .ant-eye::after{animation:v3-pupil-shiver .115s steps(2) infinite!important;}
+@keyframes  v3-pupil-shiver {0%{transform:translate(-.7px,-.2px)}100%{transform:translate(.8px,.3px)}}
+#ant-widget .ant-inner.v3-held .ant-antenna{animation:antWiggleFast .21s ease-in-out infinite!important;}
+#ant-widget .ant-inner.v3-held.v3-kicking .ant-leg.l1,#ant-widget .ant-inner.v3-held.v3-kicking .ant-leg.l2,#ant-widget .ant-inner.v3-held.v3-kicking .ant-leg.l3{animation:v3-leg-kick .16s ease-in-out infinite alternate!important;}
+#ant-widget .ant-inner.v3-held.v3-kicking .ant-leg.r1,#ant-widget .ant-inner.v3-held.v3-kicking .ant-leg.r2,#ant-widget .ant-inner.v3-held.v3-kicking .ant-leg.r3{animation:v3-leg-kick .16s ease-in-out infinite alternate-reverse!important;}
+@keyframes  v3-leg-kick {from{transform:rotate(-35deg)}to{transform:rotate(36deg)}}
+#ant-widget .ant-inner.v3-relief{animation:v3-relief .78s cubic-bezier(.25,.85,.3,1) both!important;}
+@keyframes  v3-relief {
+    0% {transform:translateY(2px) scaleY(.88);}
+    24% {transform:translateY(-10px) scaleY(1.06,.95);}
+    49% {transform:translateY(-6px) scale(1);}
+    75% {transform:translateY(0) scaleY(.95);}
+    100% {transform:translateY(0) scale(1);}
+  }
+@media (prefers-reduced-motion:reduce){#ant-widget .ant-inner.v3-held,#ant-widget .ant-inner.v3-held.v3-struggle,#ant-widget .ant-inner.v3-held.v3-kicking,#ant-widget .ant-inner.v3-relief{animation:none!important;}
+#ant-widget .ant-inner.v3-held .ant-eye::after,#ant-widget .ant-inner.v3-held .ant-antenna{animation:none!important;}
+#ant-widget .ant-inner.v3-held.v3-kicking .ant-leg{animation:none!important;}}
+@media (prefers-reduced-motion:reduce){#ant-widget .v2-dust{animation:none;display:none}
+#ant-widget .ant-inner.v2-nudge,#ant-widget .ant-inner.v2-wary,#ant-widget .ant-inner.v2-angry{animation:none!important}}
+@media  (max-width:600px) {#ant-widget .stage.mobile-empty{ background:none; }
+#ant-widget .stage.mobile-empty::before,#ant-widget .stage.mobile-empty::after{ display:none; }
+#ant-widget .ant.mobile-offstage{ display:none!important;pointer-events:none!important; }}
+#ant-widget .ant-inner.v4-asleep{animation:v4-breathe 2.25s ease-in-out infinite!important;transform-origin:bottom center;}
+@keyframes  v4-breathe {0%,100%{transform:scale(1,.92) translateY(2px)}50%{transform:scale(1.015,.87) translateY(3px)}}
+#ant-widget .ant-inner.v4-asleep .ant-eye{transform:scaleY(.12)!important;}
+#ant-widget .ant-inner.v4-asleep .ant-eye::after{animation:none!important;opacity:0;}
+#ant-widget .ant-inner.v4-asleep .ant-antenna.a1{animation:v4-droop-a 2s ease-in-out infinite!important;}
+#ant-widget .ant-inner.v4-asleep .ant-antenna.a2{animation:v4-droop-b 2.4s ease-in-out infinite!important;}
+@keyframes  v4-droop-a {0%,100%{transform:rotate(86deg)}50%{transform:rotate(79deg)}}
+@keyframes  v4-droop-b {0%,100%{transform:rotate(67deg)}50%{transform:rotate(73deg)}}
+#ant-widget .ant-inner.v4-yawn{animation:v4-yawn .9s ease-in-out!important;}
+@keyframes  v4-yawn {0%,100%{transform:scale(1)}45%{transform:scale(.94,1.12) translateY(-2px)}}
+#ant-widget .ant-inner.v4-nibble{animation:v4-nibble .27s ease-in-out infinite!important;}
+@keyframes  v4-nibble {0%,100%{transform:translateY(0)}50%{transform:translateY(1.6px) rotate(1.4deg)}}
+#ant-widget .ant-inner.v4-nibble .ant-head{animation:v4-chew .22s ease-in-out infinite alternate;}
+@keyframes  v4-chew {from{transform:translateX(0)}to{transform:translateX(1px) rotate(4deg)}}
+/* Gula kubus putih: muka 21px, sisi atas/kanan memberi volume. */
+#ant-widget .v4-crumb{
+    position:absolute;right:-25px;bottom:4px;width:21px;height:21px;
+    border:1px solid #c6cdd5;box-sizing:border-box;border-radius:1px;z-index:7;
+    background:radial-gradient(circle,#dce1e7 .65px,transparent .85px) 1px 1px/5px 5px,
+      linear-gradient(135deg,#fff,#f2f4f7);
+    box-shadow:inset 1px 1px 0 #fff,0 3px 3px rgba(30,41,59,.25);
+    transform:none;transform-origin:left bottom;
+    transition:transform .3s;pointer-events:none;
+}
+#ant-widget .v4-crumb::before{
+    content:"";position:absolute;left:-1px;top:-7px;width:21px;height:6px;
+    box-sizing:border-box;background:#fff;border:1px solid #c6cdd5;
+    transform:skewX(-40deg);transform-origin:left bottom;
+}
+#ant-widget .v4-crumb::after{
+    content:"";position:absolute;left:19px;top:-1px;width:6px;height:21px;
+    box-sizing:border-box;background:linear-gradient(90deg,#e1e6ec,#cbd3dd);
+    border:1px solid #b9c3cf;transform:skewY(-50deg);transform-origin:left top;
+}
+#ant-widget .v4-crumb.v4-bitten{
+    transform:scale(.76);opacity:1;
+    clip-path:polygon(-10% -40%,140% -40%,140% 110%,-10% 110%,
+      -10% 40%,18% 40%,18% 23%,-10% 23%);
+}
+#ant-widget .ant-inner.v4-shy{animation:v4-shy .85s ease-in-out infinite alternate!important;}
+@keyframes  v4-shy {from{transform:translateY(2px) rotate(-2deg)}to{transform:translateY(0) rotate(2deg)}}
+#ant-widget .ant.ant-girl{z-index:9;pointer-events:none;display:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));}
+#ant-widget .ant.ant-girl.v4-visible{display:block;}
+#ant-widget .ant-girl .ant-abdomen{background:radial-gradient(circle at 60% 30%,#ffbfd3 0%,#f178a2 56%,#9c395f 100%);}
+#ant-widget .ant-girl .ant-head{background:radial-gradient(circle at 65% 30%,#ffc7db 0%,#ef7ca6 56%,#993457 100%);}
+#ant-widget .ant-girl .ant-thorax{background:radial-gradient(circle at 65% 30%,#fdb3cc 0%,#e86a99 56%,#933150 100%);}
+#ant-widget .ant-girl .ant-neck,#ant-widget .ant-girl .ant-waist{background:#7b2748;}
+#ant-widget .ant-girl .ant-leg{background:#6e2141;}
+#ant-widget .ant-girl .ant-antenna{background:linear-gradient(180deg,#ff9fc2 0%,#e66394 60%,#8c2e52 100%);}
+#ant-widget .ant-girl .ant-antenna::after{background:#ed72a0;}
+#ant-widget .ant-girl .v4-blush{position:absolute;right:0;bottom:12px;width:5px;height:2.5px;background:#ff8eb4;opacity:.75;border-radius:50%;z-index:6;}
+#ant-widget .ant-girl .bubble{background:#fff0f7;color:#683147;box-shadow:0 8px 20px rgba(0,0,0,.35);}
+#ant-widget .ant-girl .bubble::after{border-top-color:#fff0f7;}
+#ant-widget .ant-girl .ant-eye::before{
+    content:"";position:absolute;left:1px;top:-3px;width:1.6px;height:5px;background:#5c1d38;border-radius:999px;
+    transform-origin:bottom center;transform:rotate(-28deg);
+    box-shadow:2.9px -.5px 0 #5c1d38,5.6px .5px 0 #5c1d38;
+  }
+#ant-widget .ant-girl .ant-eye.e2::before{
+    left:-1px;transform:rotate(28deg);box-shadow:-2.9px -.5px 0 #5c1d38,-5.6px .5px 0 #5c1d38;
+  }
+@media (prefers-reduced-motion:reduce){#ant-widget .ant-inner.v4-asleep,#ant-widget .ant-inner.v4-yawn,#ant-widget .ant-inner.v4-nibble,#ant-widget .ant-inner.v4-shy,#ant-widget .ant-inner.v4-nibble .ant-head{animation:none!important;}}
+/* Widget Semut: transparan, tidak menguasai layar, tidak mengubah CSS halaman utama. */
+#ant-widget .stage{background:transparent!important;z-index:100;overflow:visible;}
+#ant-widget .stage::before,#ant-widget .stage::after{display:none!important;}
+#ant-widget .bubble{width:max-content;white-space:normal;max-width:min(270px,calc(100vw - 24px));min-width:70px;line-height:1.35;text-align:center;overflow-wrap:anywhere;}
+#ant-widget .click-hint{color:#65758a;text-shadow:0 1px 2px #fff;}
+#ant-widget .ant-widget-internal{display:none!important;}
+
+/* Integrasi overlay: balon selalu terbaca, panggung tak menutup konten. */
+#ant-widget .stage { pointer-events:none; }
+#ant-widget .bubble { max-width:min(270px, calc(100vw - 24px)); }
+@media (max-width:600px) {#ant-widget .bubble {max-width:min(225px,calc(100vw - 24px));}}
+
+
+/* PATCH 2026-10-10: hanya mengecilkan VISUAL semut tanpa mengubah animasi,
+   posisi patroli, hitung klik, atau ukuran balon percakapan. CSS scale
+   terpisah dari transform scaleX yang dikendalikan JavaScript. */
+#ant-widget .ant-flip {
+  scale: .72; /* PC: badan asli 56px -> visual sekitar 40px */
+  transform-origin: center bottom;
+}
+@media (max-width: 600px) {
+  #ant-widget .ant-flip {
+    scale: .64; /* HP: badan asli 56px -> visual sekitar 36px */
+  }
+}
+
+/* Hadangan: antena memeriksa, lalu mata celingukan bila dihadang lagi. */
+#ant-widget .ant-inner.ant-block-check .ant-antenna{
+  animation:antWiggleFast .32s ease-in-out infinite!important;
+}
+#ant-widget .ant-inner.ant-block-look .ant-eye::after{
+  animation:ant-block-glance .8s ease-in-out infinite!important;
+}
+#ant-widget .ant-inner.ant-block-look .ant-head{
+  animation:ant-block-head .8s ease-in-out infinite;
+}
+@keyframes ant-block-glance{
+  0%,100%{transform:translateX(0)}30%{transform:translateX(-1.5px)}70%{transform:translateX(1px)}
+}
+@keyframes ant-block-head{
+  0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(5deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  #ant-widget .ant-inner.ant-block-check .ant-antenna,
+  #ant-widget .ant-inner.ant-block-look .ant-eye::after,
+  #ant-widget .ant-inner.ant-block-look .ant-head{animation:none!important;}
+}
+
+/* Gula / makanan emoji: menempel pada lantai, telunjuk saat diarahkan, genggam saat diseret. */
+#ant-widget .v4-crumb.v4-ground-food{
+  right:auto;bottom:5px;transform-origin:center bottom;
+  transform:translate3d(0, var(--food-y, 0px), 0) scale(var(--food-scale,.85));
+  z-index:11;pointer-events:auto;cursor:pointer;touch-action:none;
+  transition:filter .15s ease;
+}
+#ant-widget .v4-crumb.v4-ground-food.v4-bitten{
+  transform:translate3d(0, var(--food-y, 0px), 0) scale(var(--food-scale,.85));
+}
+#ant-widget .v4-crumb.v4-ground-food:hover{
+  filter:drop-shadow(0 4px 5px rgba(30,41,59,.35)) brightness(1.06);
+}
+#ant-widget .v4-crumb.v4-ground-food.v5-food-dragging{
+  cursor:grabbing!important;z-index:34;
+  filter:drop-shadow(0 12px 8px rgba(30,41,59,.28));
+}
+
+/* Emoji makanan: bentuk asli tetap terbaca, menyusut sesuai sisa makanan. */
+#ant-widget .v4-crumb.v4-ground-food.v4-emoji-food{
+  width:28px;height:28px;font-size:26px;line-height:28px;text-align:center;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  border:0;border-radius:0;background:none;box-shadow:none;
+  filter:drop-shadow(0 2px 1px rgba(30,41,59,.22));
+  user-select:none;-webkit-user-select:none;clip-path:none;opacity:1;
+}
+#ant-widget .v4-emoji-food::before,
+#ant-widget .v4-emoji-food::after{display:none;content:none;}
+
+/* V5 (interact.js): efek visual saat semut diangkat & meluncur di udara. */
+#ant-widget .ant.v5-dragging{
+  cursor:grabbing!important;
+  z-index:35;
+  filter:drop-shadow(0 16px 10px rgba(0,0,0,.28));
+}
+#ant-widget .ant.v5-airborne{
+  z-index:35;
+  pointer-events:none;
+  filter:drop-shadow(0 12px 8px rgba(0,0,0,.24));
+}
+#ant-widget .ant-flip{
+  rotate:var(--drag-tilt, 0deg);
+}
+#ant-widget .ant.v5-dragging .ant-flip{
+  transition:none;
+}
+/* Kursor menggenggam stabil di seluruh layar selama proses drag semut/makanan. */
+html.ant-widget-grabbing,
+html.ant-widget-grabbing *{
+  cursor:grabbing!important;
+}
